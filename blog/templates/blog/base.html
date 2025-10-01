@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mini Blog{% endblock %}</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 24px;
+        }
+
+        header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        nav a {
+            margin-right: 12px;
+            text-decoration: none;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #2b7;
+            color: #fff;
+            border-color: #2b7;
+        }
+
+        .btn-danger {
+            background: #d44;
+            color: #fff;
+            border-color: #d44;
+        }
+
+        .muted {
+            color: #666;
+            font-size: 90%;
+        }
+
+        form {
+            display: block;
+            margin: 8px 0;
+        }
+
+        input[type=text], textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            margin: 6px 0;
+        }
+
+        .messages {
+            margin: 10px 0;
+        }
+
+        .messages .msg {
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .messages .success {
+            background: #e9f9ef;
+            border: 1px solid #2b7;
+        }
+
+        .messages .error {
+            background: #fdecea;
+            border: 1px solid #d44;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        select {
+            background-color: deepskyblue;
+            border: 1px solid #ccc;
+            padding: 8px;
+            font-size: 16px;
+            color: #333;
+            width: 150px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        option {
+            background-color: aqua;
+        }
+
+        .container-filter {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .input-search {
+            color: brown;
+            border: 2px solid aqua;
+            border-radius: 4px;
+        }
+
+        .btn-search {
+            width: 100%;
+            padding: 3px 7px;
+            background-color: aqua;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1 style="margin:0"><a href="{% url 'blog:post_list' %}">Mini Blog</a></h1>
+    <nav>
+        <a class="btn" href="{% url 'blog:post_list' %}">All Posts</a>
+        <a href="{% url 'blog:category_create' %}">Add Category</a>
+        <a class="btn btn-primary" href="{% url 'blog:post_create' %}">New Post</a>
+    </nav>
+    <div class="container-filter">
+        <form method="get" style="margin-left:auto;">
+            <input type="text" name="q" class="input-search" placeholder="Axtar..." value="{{ q|default:'' }}">
+            <button class="btn-search">Axtar</button>
+        </form>
+        <form method="get">
+            <select id="category-select" name="c">
+                <option value="0" {% if c_selected == '0' %}selected{% endif %}>All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.pk }}"
+                            {% if category.pk|stringformat:"s" == c_selected %}selected{% endif %}>
+                        {{ category.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+</header>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function () { //searchable
+        $('#category-select').select2();
+        $('#category-select').on('change', function () {
+            this.form.submit();
+        });
+    });
+</script>
+
+{% include "blog/_messages.html" %}
+
+{% block content %}{% endblock %}
+</body>
+</html>
+
+

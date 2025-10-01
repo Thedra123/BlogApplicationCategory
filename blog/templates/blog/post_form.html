@@ -1,0 +1,91 @@
+{#{% extends "blog/base.html" %}#}
+{#{% block title %} {% if mode == "edit" %} Edit Post {% else %} New Post {% endif %} - Mini Blog {% endblock %}#}
+{##}
+{#{% block content %}#}
+{#    <form method="POST">#}
+{#        {% csrf_token %}#}
+{#        <div>#}
+{#            <label>Title</label>#}
+{#            <input type="text" name="title" value="{{ title|default:post.title|default:'' }}" required/>#}
+{#        </div>#}
+{##}
+{#        <div>#}
+{#            <label>Content</label>#}
+{#            <textarea name="content" type="text" rows="8" required>#}
+{#            {{ content|default:post.content|default:'' }}#}
+{#        </textarea>#}
+{#        </div>#}
+{##}
+{#        <div>#}
+{#            <label>Author</label>#}
+{#            <input type="text" name="author" value="{{ author|default:post.author|default:'anonymous' }}" required/>#}
+{#        </div>#}
+{##}
+{#        <button class="btn btn-primary" type="submit">#}
+{#            {% if mode == "edit" %} Update {% else %} Create {% endif %}#}
+{#        </button>#}
+{#        <a href="{% url 'blog:post_list' %}">Go Back</a>#}
+{#    </form>#}
+{#{% endblock %}#}
+
+{% extends "blog/base.html" %}
+{% block title %} {% if mode == "edit" %} Edit Post {% else %} New Post {% endif %} - Mini Blog {% endblock %}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> {#  for seachable#}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+{% block content %}
+    <style>
+        .select2-container .select2-selection--single {
+            height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+        .btn-submit-container {
+            margin: 10px;
+        }
+    </style>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            {{ form.title.label_tag }} {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div>
+            {{ form.content.label_tag }} {{ form.content }}
+            {{ form.content.errors }}
+        </div>
+
+        <div>
+            {{ form.author.label_tag }} {{ form.author }}
+            {{ form.author.errors }}
+        </div>
+
+        <div>
+            {{ form.category.label_tag }} {{ form.category }}
+            {{ form.category.errors }}
+        </div>
+        <div class="btn-submit-container">
+            <button class="btn btn-primary" type="submit">
+                {% if mode == "edit" %} Update {% else %} Create {% endif %}
+            </button>
+            <a href="{% url 'blog:post_list' %}">Go Back</a>
+        </div>
+    </form>
+    <script>
+        $(document).ready(function () {
+            $('#id_category').select2({
+                placeholder: "Category",
+                allowClear: true,
+                width: '100%'
+            });
+        });
+    </script>
+
+{% endblock %}

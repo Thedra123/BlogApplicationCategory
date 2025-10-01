@@ -1,0 +1,11 @@
+<form method="POST">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div>{{ form.title.label_tag }} {{ form.title }} {{ form.title.errors }}</div>
+
+    <button type="submit" class="btn btn-primary">
+        {% if mode == "edit" %}Update{% else %}Create{% endif %}
+    </button>
+    <a href="{% url 'blog:post_list' %}">Go Back</a>
+</form>
